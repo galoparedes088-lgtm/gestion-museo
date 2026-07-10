@@ -1,0 +1,65 @@
+<h2>Gestión de Obras</h2>
+
+<div class="mensaje-exito" *ngIf="mensaje">{{ mensaje }}</div>
+
+<div class="form-container">
+  <h3>{{ editando ? 'Editar Obra' : 'Nueva Obra' }}</h3>
+
+  <div class="form-group">
+    <label>Título:</label>
+    <input type="text" [(ngModel)]="obraActual.titulo" placeholder="Título de la obra">
+  </div>
+
+  <div class="form-group">
+    <label>Artista:</label>
+    <input type="text" [(ngModel)]="obraActual.artista" placeholder="Nombre del artista">
+  </div>
+
+  <div class="form-group">
+    <label>Año:</label>
+    <input type="number" [(ngModel)]="obraActual.anio" placeholder="Ej: 1950">
+  </div>
+
+  <div class="form-group">
+    <label>Exposición:</label>
+    <select [(ngModel)]="obraActual.exposicion_id">
+      <option [ngValue]="0">Seleccionar exposición...</option>
+      <option *ngFor="let exp of exposiciones" [ngValue]="exp.exposicion_id">
+        {{ exp.nombre }} ({{ exp.sala }})
+      </option>
+    </select>
+  </div>
+
+  <button class="btn btn-primary" (click)="guardar()">
+    {{ editando ? 'Actualizar' : 'Guardar' }}
+  </button>
+  <button class="btn btn-secondary" *ngIf="editando" (click)="cancelar()">Cancelar</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Título</th>
+      <th>Artista</th>
+      <th>Año</th>
+      <th>Exposición</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let obra of obras">
+      <td>{{ obra.obra_id }}</td>
+      <td>{{ obra.titulo }}</td>
+      <td>{{ obra.artista }}</td>
+      <td>{{ obra.anio }}</td>
+      <td>{{ obra.exposicion_nombre }}</td>
+      <td class="acciones">
+        <button class="btn btn-success" (click)="editar(obra)">Editar</button>
+        <button class="btn btn-danger" (click)="eliminar(obra.obra_id!)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="obras.length === 0">No hay obras registradas.</p>

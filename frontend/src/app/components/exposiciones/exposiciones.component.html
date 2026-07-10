@@ -1,0 +1,60 @@
+<h2>Gestión de Exposiciones</h2>
+
+<div class="mensaje-exito" *ngIf="mensaje">{{ mensaje }}</div>
+
+<div class="form-container">
+  <h3>{{ editando ? 'Editar Exposición' : 'Nueva Exposición' }}</h3>
+
+  <div class="form-group">
+    <label>Nombre de la Exposición:</label>
+    <input type="text" [(ngModel)]="exposicionActual.nombre" placeholder="Ej: Arte Moderno">
+  </div>
+
+  <div class="form-group">
+    <label>Fecha de Inicio:</label>
+    <input type="date" [(ngModel)]="exposicionActual.fecha_inicio">
+  </div>
+
+  <div class="form-group">
+    <label>Fecha de Fin:</label>
+    <input type="date" [(ngModel)]="exposicionActual.fecha_fin">
+  </div>
+
+  <div class="form-group">
+    <label>Sala:</label>
+    <input type="text" [(ngModel)]="exposicionActual.sala" placeholder="Ej: Sala Principal">
+  </div>
+
+  <button class="btn btn-primary" (click)="guardar()">
+    {{ editando ? 'Actualizar' : 'Guardar' }}
+  </button>
+  <button class="btn btn-secondary" *ngIf="editando" (click)="cancelar()">Cancelar</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Inicio</th>
+      <th>Fin</th>
+      <th>Sala</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let exp of exposiciones">
+      <td>{{ exp.exposicion_id }}</td>
+      <td>{{ exp.nombre }}</td>
+      <td>{{ exp.fecha_inicio }}</td>
+      <td>{{ exp.fecha_fin }}</td>
+      <td>{{ exp.sala }}</td>
+      <td class="acciones">
+        <button class="btn btn-success" (click)="editar(exp)">Editar</button>
+        <button class="btn btn-danger" (click)="eliminar(exp.exposicion_id!)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="exposiciones.length === 0">No hay exposiciones registradas.</p>

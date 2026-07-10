@@ -1,0 +1,60 @@
+<h2>Gestión de Visitantes</h2>
+
+<div class="mensaje-exito" *ngIf="mensaje">{{ mensaje }}</div>
+
+<div class="form-container">
+  <h3>{{ editando ? 'Editar Visitante' : 'Nuevo Visitante' }}</h3>
+
+  <div class="form-group">
+    <label>Nombre Completo:</label>
+    <input type="text" [(ngModel)]="visitanteActual.nombre" placeholder="Nombre y apellido">
+  </div>
+
+  <div class="form-group">
+    <label>Documento / INE / Pasaporte:</label>
+    <input type="text" [(ngModel)]="visitanteActual.documento" placeholder="Número de documento">
+  </div>
+
+  <div class="form-group">
+    <label>Correo Electrónico:</label>
+    <input type="email" [(ngModel)]="visitanteActual.email" placeholder="correo@ejemplo.com">
+  </div>
+
+  <div class="form-group">
+    <label>Teléfono:</label>
+    <input type="text" [(ngModel)]="visitanteActual.telefono" placeholder="Número telefónico">
+  </div>
+
+  <button class="btn btn-primary" (click)="guardar()">
+    {{ editando ? 'Actualizar' : 'Guardar' }}
+  </button>
+  <button class="btn btn-secondary" *ngIf="editando" (click)="cancelar()">Cancelar</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Documento</th>
+      <th>Email</th>
+      <th>Teléfono</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let vis of visitantes">
+      <td>{{ vis.visitante_id }}</td>
+      <td>{{ vis.nombre }}</td>
+      <td>{{ vis.documento }}</td>
+      <td>{{ vis.email }}</td>
+      <td>{{ vis.telefono }}</td>
+      <td class="acciones">
+        <button class="btn btn-success" (click)="editar(vis)">Editar</button>
+        <button class="btn btn-danger" (click)="eliminar(vis.visitante_id!)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="visitantes.length === 0">No hay visitantes registrados.</p>

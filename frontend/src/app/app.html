@@ -1,0 +1,31 @@
+<div class="layout-wrapper">
+  <!-- Panel de navegación lateral -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>Sistema de Museo</h1>
+      <span class="subtitle">Administración de Colecciones</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/exposiciones" routerLinkActive="active">
+        <span>Exposiciones y Salas</span>
+      </a>
+      <a routerLink="/obras" routerLinkActive="active">
+        <span>Catálogo de Obras</span>
+      </a>
+      <a routerLink="/visitantes" routerLinkActive="active">
+        <span>Registro de Visitantes</span>
+      </a>
+      <a routerLink="/boletos" routerLinkActive="active">
+        <span>Taquilla y Boletos</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+    <div class="content-body">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

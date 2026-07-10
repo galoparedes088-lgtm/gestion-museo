@@ -1,0 +1,72 @@
+<h2>Gestión de Boletos</h2>
+
+<div class="mensaje-exito" *ngIf="mensaje">{{ mensaje }}</div>
+
+<div class="form-container">
+  <h3>{{ editando ? 'Editar Boleto' : 'Emitir Nuevo Boleto' }}</h3>
+
+  <div class="form-group">
+    <label>Visitante:</label>
+    <select [(ngModel)]="boletoActual.visitante_id">
+      <option [ngValue]="0">Seleccionar visitante...</option>
+      <option *ngFor="let vis of visitantes" [ngValue]="vis.visitante_id">
+        {{ vis.nombre }} - Doc: {{ vis.documento }}
+      </option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Exposición:</label>
+    <select [(ngModel)]="boletoActual.exposicion_id">
+      <option [ngValue]="0">Seleccionar exposición...</option>
+      <option *ngFor="let exp of exposiciones" [ngValue]="exp.exposicion_id">
+        {{ exp.nombre }} ({{ exp.sala }})
+      </option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Fecha de Visita:</label>
+    <input type="date" [(ngModel)]="boletoActual.fecha">
+  </div>
+
+  <div class="form-group">
+    <label>Precio:</label>
+    <input type="number" [(ngModel)]="boletoActual.precio" step="5">
+  </div>
+
+  <button class="btn btn-primary" (click)="guardar()">
+    {{ editando ? 'Actualizar' : 'Emitir Boleto' }}
+  </button>
+  <button class="btn btn-secondary" *ngIf="editando" (click)="cancelar()">Cancelar</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Visitante</th>
+      <th>Documento</th>
+      <th>Exposición</th>
+      <th>Fecha</th>
+      <th>Precio</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let bol of boletos">
+      <td>{{ bol.boleto_id }}</td>
+      <td>{{ bol.visitante_nombre }}</td>
+      <td>{{ bol.visitante_documento }}</td>
+      <td>{{ bol.exposicion_nombre }}</td>
+      <td>{{ bol.fecha }}</td>
+      <td>{{ bol.precio | currency:'MXN' }}</td>
+      <td class="acciones">
+        <button class="btn btn-success" (click)="editar(bol)">Editar</button>
+        <button class="btn btn-danger" (click)="eliminar(bol.boleto_id!)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="boletos.length === 0">No hay boletos emitidos.</p>
